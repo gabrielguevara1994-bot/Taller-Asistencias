@@ -30,10 +30,20 @@ public class ServicioAsistencia {
 		if(servicioEstudiantes.buscarPorCedula(cedula)== null) {
 			return null;
 		}
-		Asistencia asistencia = new Asistencia(LocalDate.now(), LocalDateTime.now(), cedula);
+		Asistencia asistencia = new Asistencia(LocalDate.now(), LocalDateTime.now(), "P");
 		RegistroAsistencia registroAsistencia = new RegistroAsistencia(null, asistencia);
 		
 		return registroAsistencia;
+	}
+	
+	public ArrayList<Asistencia> consultarAsistencia(String cedula){
+		ArrayList<Asistencia> asistencias = new ArrayList<Asistencia>();
+		for(RegistroAsistencia reg: registro) {
+			if(reg.getEstudiante().getCedula().equals(cedula)) {
+				asistencias.add(reg.getAsistencia());
+			}
+		}
+		return asistencias;
 	}
 	
 
